@@ -25,6 +25,7 @@ Messages can carry command + max 7 bytes of payload
 | 0x52    | 1              | percent Message (e.g. dimmer,position)  |
 | 0x70    | 0              | PING                                    |
 | 0x71    | 0              | PONG                                    |
+| 0x75    | 0              | Wake node from sleep                    |
 | 0x80    | 2              | READ_CONFIG                             |
 | 0x81    | 3              | WRITE_CONFIG                            |
 | 0x82    | 2              | COMMIT CONFIG                           |
