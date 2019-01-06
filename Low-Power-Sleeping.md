@@ -1,3 +1,7 @@
+**BEWARE: THIS IS A WORK IN PROGRESS. CODE IS NOT AVAILABLE YET!**
+
+***
+
 A regular node will consume around **30mA of power** continually while sitting there and waiting for messages to process (Arduino Pro Mini @ 5V, MCP2515 CAN bus interface, MCP2551 transceiver). This can add up quickly if you have a network with many nodes. 
 
 By removing the power LED and regulator from the Arduino you can save a few milliamps. But if you send the MCU, the CAN bus interface and the transceiver into sleep mode, the power consumption will go down to **only 210µA.** This is a big improvement! The node will still be able to receive messages. It wakes up, processes the message and goes back to sleep. 
