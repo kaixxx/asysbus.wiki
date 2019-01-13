@@ -23,7 +23,9 @@ If enabled, the controller will wake up on incoming messages. Set this to false 
 ### void ASB_CAN :: setTransceiverStandbyPin(bool isMCP2515pin, int pin)
 Set to which pin Rs of the transceiver is connected to. This can be any free pin of the Arduino (isMCP2515pin = false) or the pins MCP_RX0BF or MCP_RX1BF of the MCP2515 (isMCP2515pin = true). If pin is -1, the transceiver will never go into sleep mode.
 ### void ASB_CAN :: setSendWakeup(bool doSendWakeup, unsigned int wakeupWaitTime = 100)
-If enabled, the controller will send a special wakeup message (Command ASB_CMD_WAKE) before each normal message. There will be a delay (defined by wakeupWaitTime) between the two messages to ensure that the receiving node is ready (default: 100ms). Note: this delay must be significantly shorter than the keepAwakeTime of the receiving node or the message will be lost.            
+If enabled, the controller will send a special wakeup message (Command ASB_CMD_WAKE) before each normal message. There will be a delay (defined by wakeupWaitTime) between the two messages to ensure that the receiving node is ready (default: 100ms). Note: this delay must be significantly shorter than the keepAwakeTime of the receiving node or the message will be lost.
+### void ASB_CAN :: setFilterDuplicates(bool enabled)
+If enabled, duplicate messages that arrive within a small time frame (default: 20ms) are ignored. Duplicate messages are likely in a network where most nodes are sleeping. When the MCP2515 wakes up it enters LISTENONLY mode and does not send ACKs, so the transmitter will retransmit the same message a few times until at least one other node on the net is fully woken up. You can change the timeout by editing DUPLICATE_TIMEOUT in asb_can.h.           
 ## Functions
 ### byte ASB_CAN ::sleep()
 Put the CAN controller (and transceiver, if configured) manually into sleep mode.
